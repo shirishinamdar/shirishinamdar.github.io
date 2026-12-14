@@ -1,0 +1,234 @@
+---
+---
+
+@import 'main';
+
+/* ==========================================================================
+   Hacker skin — dark terminal look layered on top of Chirpy's dark mode
+   ========================================================================== */
+
+$neon: #39ff14;
+$neon-dim: #2bd40f;
+$cyan: #00e5ff;
+$bg: #0a0e0a;
+$bg-alt: #0f1510;
+$panel: #111a12;
+$border: #1d3a1f;
+$mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+
+html[data-mode='dark'] {
+  /* Framework */
+  --main-bg: #{$bg};
+  --mask-bg: #{$panel};
+  --main-border-color: #{$border};
+
+  /* Text */
+  --text-color: #c8d3c5;
+  --text-muted-color: #7c8f7a;
+  --text-muted-hightlight-color: #a9c4a4;
+  --heading-color: #e6ffe0;
+  --label-color: #8fbf88;
+  --blockquote-border-color: #{$neon-dim};
+  --blockquote-text-color: #8fa58b;
+  --link-color: #{$neon};
+  --link-underline-color: rgba(57, 255, 20, 0.35);
+  --button-bg: #{$panel};
+  --btn-border-color: #{$border};
+  --card-header-bg: #{$panel};
+  --checkbox-checked-color: #{$neon};
+  --img-bg: radial-gradient(circle, #0c120c 0%, #101810 100%);
+
+  /* Sidebar */
+  --site-title-color: #{$neon};
+  --site-subtitle-color: #8fbf88;
+  --sidebar-bg: #070a07;
+  --sidebar-border-color: #{$border};
+  --sidebar-muted-color: #7c8f7a;
+  --sidebar-active-color: #{$neon};
+  --sidebar-hover-bg: rgba(57, 255, 20, 0.06);
+  --sidebar-btn-bg: #{$panel};
+  --sidebar-btn-color: #8fbf88;
+  --avatar-border-color: #{$neon};
+
+  /* Topbar */
+  --topbar-bg: rgba(10, 14, 10, 0.8);
+  --topbar-text-color: #c8d3c5;
+  --search-border-color: #{$border};
+  --search-icon-color: #{$neon-dim};
+  --input-focus-border-color: #{$neon};
+
+  /* Home / posts */
+  --post-list-text-color: #b3c2b0;
+  --btn-paginator-hover-color: rgba(57, 255, 20, 0.1);
+  --toc-highlight: #{$neon};
+  --tag-hover: rgba(57, 255, 20, 0.12);
+  --tb-odd-bg: #0f1510;
+  --tb-even-bg: #0c110c;
+  --card-bg: #{$bg-alt};
+  --card-hovor-bg: #142016;
+  --card-shadow: rgba(0, 0, 0, 0.6) 0 6px 18px 0, #{$border} 0 0 0 1px;
+  --tag-border: #{$border};
+  --dash-color: #{$border};
+  --search-tag-bg: #{$panel};
+  --categories-border: #{$border};
+  --categories-hover-bg: rgba(57, 255, 20, 0.08);
+  --timeline-node-bg: #{$neon-dim};
+  --timeline-color: #{$border};
+
+  #archives li:nth-child(odd) {
+    background-image: linear-gradient(to left, $bg, #101a11, #101a11, $bg);
+  }
+
+  /* Subtle grid + scanlines in the background */
+  body {
+    background-color: $bg;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(57, 255, 20, 0.025) 0 1px, transparent 1px 3px),
+      linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+    background-size: 100% 3px, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+  }
+
+  #main-wrapper,
+  #topbar-wrapper {
+    background: transparent;
+  }
+
+  ::selection {
+    background: $neon;
+    color: #000;
+  }
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, h6,
+#sidebar,
+#topbar,
+.post-meta,
+.post-tag,
+.nav-link,
+kbd,
+code,
+pre {
+  font-family: $mono !important;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+.content h2::before,
+.content h3::before {
+  content: '# ';
+  color: $neon;
+  opacity: 0.7;
+}
+
+/* ---------- Sidebar ---------- */
+#sidebar {
+  border-right: 1px solid $border;
+  box-shadow: inset -1px 0 12px rgba(57, 255, 20, 0.05);
+
+  #avatar {
+    box-shadow: 0 0 0 2px $neon, 0 0 18px rgba(57, 255, 20, 0.45);
+  }
+
+  .site-title a {
+    color: $neon;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.55);
+
+    &::before {
+      content: '> ';
+      color: $cyan;
+    }
+
+    &::after {
+      content: '_';
+      margin-left: 2px;
+      animation: hacker-blink 1s steps(1) infinite;
+    }
+  }
+
+  .site-subtitle {
+    font-style: normal !important;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .nav-item.active .nav-link {
+    color: $neon;
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.5);
+  }
+
+  .nav-link:hover {
+    color: $neon;
+  }
+}
+
+@keyframes hacker-blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Links ---------- */
+html[data-mode='dark'] .content a:not(.img-link),
+html[data-mode='dark'] .post-tail-wrapper a {
+  color: $neon;
+  transition: text-shadow 0.15s ease;
+
+  &:hover {
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.7);
+  }
+}
+
+/* ---------- Post cards on the home page ---------- */
+#post-list .card-wrapper {
+  .card {
+    border: 1px solid $border !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &:hover .card {
+    border-color: $neon !important;
+    box-shadow: 0 0 14px rgba(57, 255, 20, 0.25) !important;
+  }
+
+  .card-title {
+    color: #e6ffe0;
+  }
+}
+
+/* ---------- Code blocks styled like a terminal ---------- */
+html[data-mode='dark'] {
+  .highlighter-rouge,
+  div[class^='language-'] {
+    border: 1px solid $border;
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.08);
+  }
+
+  div[class^='language-'] .code-header {
+    background: #070a07;
+    border-bottom: 1px solid $border;
+  }
+
+  code.highlighter-rouge {
+    color: $neon;
+    background: rgba(57, 255, 20, 0.08);
+  }
+}
+
+/* ---------- Tags & misc ---------- */
+.post-tag:hover {
+  border-color: $neon !important;
+  color: $neon !important;
+}
+
+#search-hints .post-tag,
+.post-tags .post-tag {
+  border-color: $border;
+}
+
+#back-to-top {
+  border-color: $neon !important;
+  color: $neon !important;
+}

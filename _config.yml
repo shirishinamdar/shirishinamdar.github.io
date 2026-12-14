@@ -16,7 +16,7 @@ timezone: America/New_York
 
 title: Shirish Inamdar # the main title
 
-tagline: Cybersecurity Professional with Over 3 Years of Hands-On Experience in Incident Response, SOC Operations, and Network infrastructure. Adept at Performing Critical Security Functions Including Incident Triage, Threat Analysis, and Documentation of Processes and Procedures to Drive Continuous Improvement of an Organization's Security Posture. # it will display as the sub-title
+tagline: "Breaking things in the lab so prod doesn't have to. Logs, labs, YARA rules & too much coffee ☕🛡️" # it will display as the sub-title
 
 description: >- # used by seo meta and the atom feed
   A minimal, responsive and feature-rich Jekyll theme for technical writing.
@@ -84,7 +84,7 @@ pageviews:
 #     light  - Use the light color scheme
 #     dark   - Use the dark color scheme
 #
-theme_mode: # [light | dark]
+theme_mode: dark # [light | dark]
 
 # The CDN endpoint for media resources.
 # Notice that once it is assigned, the CDN url
